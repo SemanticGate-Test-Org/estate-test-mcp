@@ -1,0 +1,16 @@
+{
+  "name": "estate-test-mcp-dev",
+  "main": "src/worker.ts",
+  "account_id": "8c871b6107340ef451f814678a6876c5",
+  "workers_dev": true,
+  "compatibility_date": "2026-07-06",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "build": { "command": "node scripts/build-stamp.mjs" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "estate-test-mcp-db", "database_id": "K6_ESTATE_TEST_MCP_DB_ID" }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "KIT_DO", "class_name": "OAuthState" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OAuthState"] }]
+}
