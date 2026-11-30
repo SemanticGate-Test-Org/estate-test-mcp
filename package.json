@@ -1,0 +1,15 @@
+{
+  "name": "estate-test-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@semanticgate/mcp-kit": "4.6.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}
