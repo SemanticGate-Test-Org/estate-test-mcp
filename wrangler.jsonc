@@ -7,7 +7,7 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "build": { "command": "node scripts/build-stamp.mjs" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "estate-test-mcp-db", "database_id": "K6_ESTATE_TEST_MCP_DB_ID" }
+    { "binding": "DB", "database_name": "estate-test-mcp-db", "database_id": "b676bdd2-2bc1-4caa-99a5-4e10614d0b43" }
   ],
   "durable_objects": {
     "bindings": [{ "name": "KIT_DO", "class_name": "OAuthState" }]
