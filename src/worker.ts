@@ -15,6 +15,7 @@ const inputSchema = z.strictObject({});
 export default {
   async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
     const { pathname } = new URL(request.url);
+    if (pathname === '/stamp' && request.method === 'GET') return Response.json(await readStamp(env.DB), { headers: { 'Cache-Control': 'no-store' } });
     const mailAvailable = !!(env.EMAIL?.send && env.MAIL_FROM && env.MAIL_RECIPIENT);
     if (pathname === '/authorize' && !mailAvailable) {
       return error(503, 'mail_binding_absent', 'mail binding absent');
@@ -34,15 +35,19 @@ export default {
       inputSchema,
       authority: { effect: 'read' },
       async invoke() {
-        const count = await env.DB.prepare('SELECT COUNT(*) AS rows FROM estate_stamp').first<{ rows: number }>();
-        if (!count) throw new Error('D1 returned no row count');
-        const stamp = { estate: 'test', project: instance.id, tier: instance.tier, source_sha: sourceSha, rows: count.rows };
+        const stamp = await readStamp(env.DB);
         return { content: [{ type: 'text', text: JSON.stringify(stamp) }], structuredContent: stamp };
       },
     };
     return createOAuth(env, tool).fetch(request, env, context);
   },
 };
+
+async function readStamp(db: D1Database) {
+  const count = await db.prepare('SELECT COUNT(*) AS rows FROM estate_stamp').first<{ rows: number }>();
+  if (!count) throw new Error('D1 returned no row count');
+  return { estate: 'test', project: instance.id, tier: instance.tier, source_sha: sourceSha, rows: count.rows };
+}
 
 function ready(env: Env): env is ActiveEnv {
   return !!(env.EMAIL?.send && env.MAIL_FROM && env.MAIL_RECIPIENT && env.MCP_HOST &&
