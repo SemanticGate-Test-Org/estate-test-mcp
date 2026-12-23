@@ -14,9 +14,11 @@ Packages. The fleet build supplies its existing package-read credential via npm
 configuration for `npm.pkg.github.com`. The repository contains no credential.
 
 An anonymous `tools/list` at `/mcp` returns the tool descriptor. Tool calls
-require a verified OAuth grant. `/authorize` returns HTTP 503 with
-`mail_binding_absent` until C15–C18 supply the estate-local `EMAIL` binding,
-`MAIL_FROM` and `MAIL_RECIPIENT`. The kit also needs the deployed `MCP_HOST`,
-an estate-local `KIT_STORE` KV binding, `OAUTH_AUTH_EPOCH` and a Worker secret
-named `OAUTH_SIGNING_KEY` to enable sign-in. OAuth uses the Worker's `KIT_DO`
-Durable Object for atomic login and grant state.
+require a verified OAuth grant, and this server has no sign-in, so no one can
+obtain one. `/authorize` returns HTTP 503 with `mail_binding_absent`.
+
+Sign-in needs a code sent by mail through an `EMAIL` binding. Cloudflare sends
+only from a domain set up in the sending account, and the free test account has
+no domain. The binding cannot be supplied here. A proof that needs a signed-in
+person uses the test Spine door, `estate-test-spine-dev.semanticgate.ai`
+(`SemanticGate/mcp-estate-test-spine`), in the company account.
